@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Grundlagen FOS 11</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121a24);--paper:light-dark(#ffffff,#16212e);--ink:light-dark(#1d2a44,#e8eef7);--soft:light-dark(#55627a,#a9b6c8);
+--grid:light-dark(#d6e4f2,#24374c);--grid2:light-dark(#b9cfe6,#2f4a66);--line:light-dark(#c9d5e3,#2c3d52);
+--m:light-dark(#ffe14d,#a88f00);--mInk:light-dark(#5a4a00,#fff3a8);--n:light-dark(#ff9cc8,#a8326a);--nInk:light-dark(#7a1446,#ffd2e6);
+--red:light-dark(#d2232a,#ff6b6b);--ok:light-dark(#127a45,#4fd08c);--okBg:light-dark(#e3f6ec,#123426);--badBg:light-dark(#fde8e8,#3a1618);
+--tip:light-dark(#fff7d6,#2b2710);--blue:light-dark(#2457c5,#7aa7ff);--panel:light-dark(#f3f7fb,#1b2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kalam,"Comic Sans MS",cursive;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}h3{font-size:24px;margin:22px 0 6px}
+p{margin:8px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(16px,4vw) 8px}
+.topRow{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.topRow small{color:var(--soft);font-size:14px}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:8px;position:relative}
+.route a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper);min-height:44px}
+.route a b{font-size:15px;line-height:1.2}.route a span{font-size:13px;color:var(--soft)}
+.route a.on{border-color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue)}
+.route a.done{background:var(--okBg);border-color:var(--ok)}
+.route .sh{display:none}
+.route a.done b::after{content:" ✓";color:var(--ok)}
+main{max-width:980px;margin:0 auto;padding:18px max(16px,4vw) 120px}
+section.view{display:none}section.view.on{display:block}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:12px;padding:18px}
+.lead{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.mk{background:var(--m);color:var(--mInk);padding:0 4px;border-radius:4px;font-weight:700}
+.nk{background:var(--n);color:var(--nInk);padding:0 4px;border-radius:4px;font-weight:700}
+.def{border-left:6px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.heft{border:2px dashed var(--soft);border-radius:12px;padding:12px 16px;margin:18px 0;background:var(--paper)}
+.heft h3{margin:0 0 4px;font-size:22px}
+.heft h3::before{content:"✎ ";color:var(--blue)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:16px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+.fig{max-width:460px;margin:0 auto}
+.mini{max-width:200px;margin:0 auto}
+table.wt{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.wt td,table.wt th{border:1.5px solid var(--ink);padding:6px 12px;text-align:center;min-width:44px}
+table.wt th{background:var(--panel)}
+.scroll{overflow-x:auto}
+.task{border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--paper)}
+.task.ok{border-color:var(--ok)}
+.task h3{margin-top:0}
+.task .q{margin:8px 0 12px;padding:10px 14px;border-left:5px solid var(--blue);background:var(--panel);border-radius:0 10px 10px 0}
+.instr{padding:10px 14px;border:2px solid var(--blue);border-radius:10px;background:var(--panel)}
+.instr::before{content:"Arbeitsauftrag: ";font-weight:700;color:var(--blue)}
+.fields label>span{font-weight:700}
+b.op{color:var(--blue)}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.fields label{display:flex;gap:8px;align-items:center;white-space:nowrap}
+input[type=text]{font:inherit;font-size:17px;width:7.5em;padding:8px 10px;border:2px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=text]:focus,button:focus-visible,a:focus-visible,select:focus{outline:3px solid var(--blue);outline-offset:2px}
+input.right{border-color:var(--ok);background:var(--okBg)}input.wrong{border-color:var(--red);background:var(--badBg)}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{min-width:90px;font-weight:700}
+.choice button.sel{border-color:var(--blue);background:var(--panel);box-shadow:inset 0 0 0 2px var(--blue)}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button.main{background:var(--ink);color:var(--bg)}
+button.main:hover{opacity:.9}
+button.sel{box-shadow:inset 0 0 0 2px var(--blue);border-color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative}
+button.locked{opacity:.5;cursor:not-allowed;border-style:dashed}
+button.locked:hover{background:var(--paper)}
+.pop{position:absolute;z-index:4;display:none;width:280px;max-width:100%;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pop.show{display:block}
+.pop ul{margin:6px 0 0;padding-left:20px}
+.pop b{color:inherit}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.namebox input{width:min(100%,320px)}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:var(--okBg);margin:12px 0}
+textarea{font:15px/1.4 ui-monospace,Consolas,monospace;width:100%;min-height:110px;padding:10px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+.codebox{min-height:90px;word-break:break-all}
+table.res{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+table.res th,table.res td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.res th{background:var(--panel);position:sticky;top:0}
+table.res td.n{white-space:nowrap}
+table.res .g{color:var(--ok);font-weight:700}table.res .r{color:var(--red);font-weight:700}table.res .s{color:var(--soft)}
+.foot{margin-top:40px;text-align:right;font-size:14px}.foot a{color:var(--soft)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okBg);color:var(--ok);font-weight:700}.fb.bad{background:var(--badBg);color:var(--red)}
+.fb.bad b{color:var(--red)}
+.hint{background:var(--tip);border-radius:10px;padding:10px 14px;margin-top:10px;display:none}
+.hint.show{display:block}
+.sol{border:2px solid var(--blue);border-radius:10px;padding:10px 14px;margin-top:10px;display:none;background:var(--paper)}
+.sol.show{display:block}
+.calc{font-family:Kalam,cursive;font-size:20px;line-height:1.5}
+.eq{font-family:"Cambria Math","STIX Two Math","DejaVu Sans",serif;font-size:1.15em;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:4px 2px;line-height:1.25}.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:2px solid currentColor}
+.calc .r{color:var(--red);font-size:17px;margin-left:12px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.next a.go{background:var(--ink);color:var(--bg)}
+.helpBtn{position:fixed;right:max(16px,3vw);bottom:18px;z-index:6;background:var(--red);color:#fff;border-color:var(--red);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.helpBtn:hover{background:var(--red);opacity:.92}
+.ladder{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.ladder li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:6px 0;border-radius:10px;background:var(--panel)}
+.ladder li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--paper)}
+summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input[type=range]{width:min(100%,320px);accent-color:var(--blue);min-height:44px}
+.badge{font-weight:700;padding:4px 10px;border-radius:8px;display:inline-block}
+.badge.y{background:var(--okBg);color:var(--ok)}.badge.n{background:var(--badBg);color:var(--red)}.badge.z{background:var(--m);color:var(--mInk)}
+.check li{list-style:none;margin:6px 0}
+.check{padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start}
+.check input{width:22px;height:22px;margin-top:3px}
+.status{display:grid;gap:8px;margin:12px 0}
+.status div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:var(--panel);flex-wrap:wrap}
+.tag{font-size:14px;color:var(--soft)}
+.small{font-size:15px;color:var(--soft)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.recipe{counter-reset:r;list-style:none;padding:0;margin:8px 0}
+.recipe li{counter-increment:r;padding:6px 0 6px 44px;position:relative}
+.recipe li::before{content:counter(r);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.recipe li.now::before{background:var(--red)}
+.rt{white-space:nowrap}.rt>span{border-top:2px solid currentColor;padding:0 3px;margin-left:1px}
+.calc>div{margin:2px 0}
+.calc sub{font-size:.65em}
+.pSteps{margin:6px 0 10px;padding-left:22px}
+.up{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border:2px dashed var(--blue);border-radius:12px;background:var(--panel);cursor:pointer;font-weight:700;color:var(--blue)}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.up:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.thumbs img{height:110px;max-width:160px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.review{display:none;margin-top:12px;padding:14px 16px;border:2px solid var(--blue);border-radius:12px;background:var(--paper)}
+.review.show{display:block}
+.review h4{margin:14px 0 6px;font-size:16px}
+.rv{padding:8px 12px;border-radius:10px;margin:6px 0;background:var(--panel)}
+.rv.good{background:var(--okBg)}.rv.bad{background:var(--badBg)}.rv.form{background:var(--tip)}
+.rv .lbl{font-size:14px;color:var(--soft);margin-top:6px}
+.mline{font-family:Kalam,cursive;font-size:19px;line-height:1.45;white-space:pre-wrap}
+.mline.old{text-decoration:line-through;text-decoration-color:var(--red);opacity:.8}
+.wait{color:var(--soft);font-style:italic}
+@media(prefers-reduced-motion:no-preference){.wait{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+/* eigenständige Version: nur Systemschriften, keine externen Aufrufe */
+body{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-weight:700;line-height:1.15}
+.calc,.mline{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:19px}
+svg text{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+.claudeCard{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0;background:var(--panel)}
+.claudeCard h4{margin:0 0 6px;font-size:17px}
+.claudeCard a.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;background:var(--paper)}
+.checklist li{margin:4px 0}
+.vchoice{display:flex;flex-direction:column;gap:4px}.vchoice ol{margin:4px 0 12px;padding-left:22px}.vchoice button{margin-top:auto;align-self:flex-start}
+.confirm{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:700}.confirm input{width:22px;height:22px;margin-top:3px}
+.btnlink.off{opacity:.45;pointer-events:none;border-style:dashed}
+button.linkbtn{min-height:32px;padding:2px 8px;font-size:15px}
+
+@media(max-width:760px){.route a span{display:none}.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route .lg{display:none}.route .sh{display:inline}.route a{align-items:center;justify-content:center;padding:6px}.route a b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.task.ok{transition:border-color .3s}}
+.mini{max-width:240px;margin:0 auto}
+table.glob td{text-align:left;vertical-align:top;min-width:180px}
+.exfig{max-width:640px;margin:10px auto}
+#exTabs button{text-align:left;min-width:180px}
+.exCover{border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:14px 0;background:var(--panel)}
+.exCover h3{margin-top:0}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timer span{font:700 28px/1 ui-monospace,Consolas,monospace;min-width:5.5ch}
+.timer span.late{color:var(--red)}
+.expart{margin-top:26px}
+.expart>h3{font-size:26px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.extask .exq{font-size:17px}
+.extask p.pts{text-align:right;font-style:italic;color:var(--soft);margin:2px 0 6px}
+.selfp{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700;flex-wrap:wrap}
+.selfp input{width:5em}
+.exSum{position:sticky;bottom:0;background:var(--okBg);border:2px solid var(--ok);border-radius:12px;padding:10px 16px;margin-top:20px;z-index:3}
+.sol .calc{overflow-x:auto}
+
+/* Zusatz */
+.sig{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px}
+.sig>span:nth-child(1),.sig>span:nth-child(3){font-size:.62em;white-space:nowrap}
+.sig>span:nth-child(2){font-size:1.45em;line-height:1}
+/* jede Teilaufgabe, jede Antwortmöglichkeit und jedes Eingabefeld in eine eigene Zeile */
+.choice{flex-direction:column;align-items:stretch;max-width:640px}
+.choice button{text-align:left;min-width:0;font-weight:400}
+.choice button.sel{font-weight:700}
+.fields{flex-direction:column;align-items:flex-start;gap:10px}
+.fields label{white-space:normal;flex-wrap:wrap}
+.fields>span[style]{display:none}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.bin{position:relative;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;padding:0 9px;margin:0 2px;font-size:.95em}
+.bin::before,.bin::after{content:"";position:absolute;top:1px;bottom:1px;width:7px;border:2px solid currentColor}
+.bin::before{left:0;border-right:0;border-radius:10px 0 0 10px}.bin::after{right:0;border-left:0;border-radius:0 10px 10px 0}
+table.vft td,table.vft th{min-width:92px}
+table.vft td.s{background:var(--panel)}
+table.tt td,table.tt th{text-align:left}
+svg.tree{max-width:660px;margin:10px auto}
+svg.hist{max-width:660px;margin:10px auto}
+.cols3 svg.hist{max-width:100%}
+svg.mini{max-width:230px;margin:6px auto}
+svg.fig{max-width:440px;margin:6px auto}
+.calc sup{font-size:.65em}
+.q .cols3{margin-top:8px}
+.notel{display:block;margin:10px 0;font-weight:700}.notel textarea{min-height:60px;margin-top:4px;font-family:inherit}
+.pvor{background:var(--panel);border-radius:10px;padding:8px 12px}
+.tipbox{border-color:var(--m)}
+.extask ul{margin:6px 0;padding-left:22px}
+@media(max-width:600px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}table.vft td,table.vft th{min-width:64px;padding:5px 6px}}
+table.tt td:last-child{white-space:nowrap}
+
+.fields input.wide{width:15em;max-width:100%}
+
+.cq{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--paper)}
+.cq .qh{display:flex;gap:10px;align-items:baseline}
+.cq .qn{flex:none;font-weight:700;color:var(--blue)}
+.cq.right{border-color:var(--ok)} .cq.wrong{border-color:var(--red)}
+.cq .res{display:none;margin-top:8px;font-size:15px}
+.cq.right .res,.cq.wrong .res{display:block}
+.topicHead{margin-top:28px}
+.recBox{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;background:var(--panel)}
+.recBox h3{margin:0 0 6px}
+.recBox .score{font-weight:700}
+.recBox a.st{display:block;margin:6px 0;padding:8px 12px;border:2px solid var(--blue);border-radius:10px;text-decoration:none;font-weight:700}
+.recBox .good{color:var(--ok);font-weight:700}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--blue)}
+main>.view{display:none}
+body[data-view=home] #v-home,body[data-view=check] #v-check,body[data-view=test] #v-test,body[data-view=res] #v-res{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.tcard{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column}
+.tcard h3{margin:0 0 4px}.tcard h3 a{text-decoration:none}
+.tcard .go{margin-top:auto;align-self:flex-start;padding:8px 14px;border:2px solid var(--blue);border-radius:10px;text-decoration:none;font-weight:700}
+.need{display:flex;gap:10px;align-items:center;margin:8px 0 10px;font-size:15px}
+.need .nv{flex:none;font-weight:800;font-size:20px;border-radius:10px;padding:4px 10px;color:#fff}
+.need.lo .nv,.bar span.lo{background:#2e7d32}.need.mid .nv,.bar span.mid{background:#c77700}.need.hi .nv,.bar span.hi{background:#c62828}
+.checkBox{border:2px dashed var(--blue);border-radius:14px;padding:12px 18px;margin:22px 0;background:var(--panel)}
+.checkBox h2{margin-top:4px}
+.sel{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:center;font-size:17px;cursor:pointer}.chk input{width:20px;height:20px}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="topRow"><h1>Mathe-Grundlagen</h1><small>FOS 11 · Lernseiten zum Selbstlernen</small></div></header>
+<main>
+<section class="view" id="v-home">
+  <p class="lead">Wähle dein Thema – jede Lernseite hat sechs Stationen mit Erklärungen und Übungen und am Ende drei Übungsklausuren.</p>
+  <div id="cards" class="cards"></div>
+  <div class="checkBox"><h2>Unsicher, wo du anfangen sollst?</h2>
+  <p>Mach den <b>Grundlagen-Check</b> (freiwillig). Danach bekommst du für jedes Thema eine Einschätzung von <b>0 bis 10</b>, wie viel Übung du noch brauchst – und welche Stationen du dir ansehen solltest.</p>
+  <div class="btns"><button class="main" id="toTest" type="button">Zum Grundlagen-Check</button></div>
+  <p class="small" id="lastRes">Deine letzte Einschätzung steht oben bei den Themen.</p></div>
+</section>
+<section class="view" id="v-check">
+  <h2>Grundlagen-Check</h2>
+  <p class="lead">Pro Thema gibt es <b>6 Aufgaben</b> – zu jeder Station eine. Wähle aus, welche Themen du testen möchtest.</p>
+  <div id="sel" class="sel"></div><p id="selMsg" class="small" style="color:var(--red)"></p>
+  <div class="def"><b>So geht’s:</b><ol><li>Rechne jede Aufgabe im Heft und tippe nur das Ergebnis ein.</li><li>Klicke am Ende auf <b>Auswerten</b>.</li><li>Du bekommst für jedes Thema deinen <b>Übungsbedarf von 0 bis 10</b> und Links zu den passenden Stationen.</li></ol>
+  <p class="small">Dauer: etwa 7 Minuten pro Thema. Taschenrechner nur bei den Prozentaufgaben. Eingabe: Brüche als 3/4 (vollständig gekürzt), Terme wie 3x(2x + 3) oder x^2 + 3x − 10, Prozent als 28 oder 28 %. Deine Eingaben bleiben in diesem Browser gespeichert.</p></div>
+  <label class="fields"><span>Dein Name (freiwillig):</span><input type="text" id="nm" autocomplete="off"></label>
+  <div class="btns"><button class="main" id="startBtn" type="button">Test starten</button><button class="toHome" type="button">← Startseite</button></div>
+</section>
+<section class="view" id="v-test">
+  <p class="small"><span id="nQ"></span> Aufgaben</p>
+  <div id="quizHome"><div id="quiz"></div></div>
+  <div class="btns" style="margin-top:20px"><button class="main" id="evalBtn" type="button">Auswerten</button><button class="toHome" type="button">← Startseite</button></div><p id="evalMsg" class="small"></p>
+</section>
+<section class="view" id="v-res">
+  <h2>Deine Einschätzung</h2>
+  <p class="instr">0 = du kannst das schon sicher · 10 = arbeite die ganze Lernseite durch. Deine Antworten mit Lösungen findest du weiter unten.</p>
+  <div id="recs"></div>
+  <h3>Ergebnis abgeben</h3>
+  <p class="instr">Kopiere diese Zeile und gib sie ab, wenn deine Lehrkraft das möchte (z. B. in Teams).</p>
+  <textarea id="sumTxt" class="codebox" readonly aria-label="Ergebnis"></textarea>
+  <div class="btns"><button class="main" id="copySum" type="button">Ergebnis kopieren</button><span id="copyMsg" class="small" style="align-self:center"></span></div>
+  <div class="btns"><button class="toHome main" type="button">← Zur Startseite</button><button id="again" type="button">Test neu beginnen</button></div>
+  <h3 style="margin-top:28px">Deine Antworten</h3>
+  <div id="quizRes"></div>
+</section>
+</main>
+<script>
+{
+function parseNum(raw){
+  let s=String(raw).trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.');
+  if(!s)return NaN;
+  let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1);}
+  let v=NaN;
+  const f=s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  if(f){const b=Number(f[2]);v=b===0?NaN:Number(f[1])/b;}
+  else if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))v=Number(s);
+  return pct?v/100:v;
+}
+const de=x=>{const r=Math.round(x*10000)/10000;return String(r).replace('.',',').replace('-','−');};
+/* ---------- Terme prüfen (Eingabe wie 3x(x − 2), 2x² + 4x, (a + b)^2) ---------- */
+function exprParse(raw){
+  let s=String(raw).trim().replace(/[−–]/g,'-').replace(/[·×*]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')');
+  if(!s)return null;if(/[^0-9a-z.+\-*/^()]/i.test(s))return null;
+  const T=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=Number(s.slice(i,j));if(isNaN(v))return null;T.push({t:'n',v});i=j;continue;}
+    if(/[a-z]/i.test(c)){T.push({t:'v',v:c});i++;continue;}
+    T.push({t:c});i++;}
+  /* implizite Multiplikation einfügen */
+  const U=[];T.forEach((k,j)=>{const p=U[U.length-1];if(p&&(p.t==='n'||p.t==='v'||p.t===')')&&(k.t==='n'||k.t==='v'||k.t==='('))U.push({t:'*'});U.push(k);});
+  let p=0;const peek=()=>U[p],eat=t=>{if(U[p]&&U[p].t===t){p++;return true;}return false;};
+  function E(){let n=Tm();if(!n)return null;while(peek()&&(peek().t==='+'||peek().t==='-')){const o=U[p++].t;const r=Tm();if(!r)return null;n={o,a:n,b:r};}return n;}
+  function Tm(){let n=F();if(!n)return null;while(peek()&&(peek().t==='*'||peek().t==='/')){const o=U[p++].t;const r=F();if(!r)return null;n={o,a:n,b:r};}return n;}
+  function F(){if(eat('-')){const r=F();return r?{o:'neg',a:r}:null;}if(eat('+'))return F();let b=A();if(!b)return null;if(eat('^')){const e=F();if(!e)return null;b={o:'^',a:b,b:e};}return b;}
+  function A(){const k=peek();if(!k)return null;if(k.t==='n'){p++;return {o:'n',v:k.v};}if(k.t==='v'){p++;return {o:'v',v:k.v};}if(eat('(')){const e=E();if(!e||!eat(')'))return null;return e;}return null;}
+  const r=E();if(!r||p!==U.length)return null;return r;}
+function exprEval(n,env){switch(n.o){case 'n':return n.v;case 'v':return env[n.v]??NaN;case 'neg':return -exprEval(n.a,env);
+  case '+':return exprEval(n.a,env)+exprEval(n.b,env);case '-':return exprEval(n.a,env)-exprEval(n.b,env);case '*':return exprEval(n.a,env)*exprEval(n.b,env);
+  case '/':return exprEval(n.a,env)/exprEval(n.b,env);case '^':return Math.pow(exprEval(n.a,env),exprEval(n.b,env));}return NaN;}
+const exprVars=n=>n.o==='v'?[n.v]:n.o==='n'?[]:[...(n.a?exprVars(n.a):[]),...(n.b?exprVars(n.b):[])];
+function exprEqual(a,b){const A=exprParse(a),Bx=exprParse(b);if(!A||!Bx)return false;const vs=[...new Set([...exprVars(A),...exprVars(Bx)])];
+  for(let k=0;k<7;k++){const env={};vs.forEach((v,i)=>env[v]=[1.37,-2.21,0.73,3.11,-0.59,2.47,-1.83][(k+i*3)%7]+i*0.17);
+    const x=exprEval(A,env),y=exprEval(Bx,env);if(!isFinite(x)||!isFinite(y)||Math.abs(x-y)>1e-7*Math.max(1,Math.abs(y)))return false;}return true;}
+/* Bruch gekürzt? */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+function reducedOK(raw){const s=String(raw).trim().replace(/\s+/g,'').replace(/[−–]/g,'-');const m=s.match(/^-?(\d+)\/(\d+)$/);if(!m)return /^-?\d+$/.test(s);return gcd(+m[1],+m[2])===1&&+m[2]!==1;}
+/* ein Eingabefeld prüfen: {filled, ok, why} */
+function fieldCheck(f,raw){
+  if(f.type==='expr'){const ok1=exprParse(raw);if(!ok1)return {filled:false};
+    let ok=exprEqual(raw,f.ans),why='';const s=String(raw);
+    if(ok&&f.form==='expanded'&&/[(\[]/.test(s)){ok=false;why='Der Term ist richtig, aber noch nicht ausmultipliziert: Schreibe ihn ohne Klammern.';}
+    if(ok&&f.form==='factored'&&!/[(\[]/.test(s)){ok=false;why='Der Term ist richtig, aber noch nicht ausgeklammert: Schreibe ihn als Produkt mit Klammer.';}
+    if(ok&&f.form==='factored'&&f.full&&!f.full(s)){ok=false;why='Du hast noch nicht alles ausgeklammert. Schau, ob in der Klammer noch ein gemeinsamer Faktor steckt.';}
+    if(ok&&f.maxTerms&&(s.replace(/^\s*[-−]/,'').match(/[+\-−]/g)||[]).length+1>f.maxTerms){ok=false;why='Der Term ist richtig, aber noch nicht ganz zusammengefasst.';}
+    if(ok&&f.chk&&!f.chk(s)){ok=false;why=f.chkWhy||'Der Term ist richtig, aber noch nicht ganz vereinfacht.';}
+    if(!ok&&!why){const alt=String(raw).replace(/\/\s*(\d+[a-z][a-z0-9^²³]*)/gi,'/($1)');if(alt!==String(raw)&&exprEqual(alt,f.ans))why='Fast: Setze den Nenner in Klammern, z. B. 7/(2x) statt 7/2x.';}
+    return {filled:true,ok,why:why||(f.why&&f.why(raw))||''};}
+  let v=parseNum(raw);if(isNaN(v))return {filled:false};
+  if(f.pct&&/%\s*$/.test(String(raw)))v*=100;
+  let ok=Math.abs(v-f.ans)<=(f.tol??1e-6),why='';
+  if(!ok&&f.pct&&Math.abs(v*100-f.ans)<=(f.tol??1e-6))why='Gib den Prozentsatz in Prozent an (z. B. 35 statt 0,35).';
+  if(!ok&&!f.pct&&f.dec&&/%\s*$/.test(String(raw))===false&&Math.abs(v/100-f.ans)<=(f.tol??1e-6))why='Gib die Dezimalzahl an (z. B. 0,35 statt 35).';
+  if(ok&&f.reduced&&!reducedOK(raw)){ok=false;why='Der Wert stimmt, aber kürze vollständig (z. B. 3/4 statt 6/8).';}
+  return {filled:true,ok,why:why||(f.why&&f.why(v))||''};}
+
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const BASE='https://lehrergoettert.github.io/';
+const TOPICS=[
+ {id:'br',name:'Bruchrechnung',repo:'Bruchrechnung',st:['Kürzen, Erweitern, Umwandeln','Addieren und Subtrahieren','Multiplizieren und Dividieren','Rechenregeln und Doppelbrüche','Brüche mit Variablen','Anteile im Alltag'],
+  q:[{q:`Kürze vollständig: ${fr(42,56)}`,f:{ans:3/4,reduced:true,tol:1e-9},a:fr(3,4)},
+     {q:`Berechne: ${fr(5,6)} − ${fr(3,8)}`,f:{ans:11/24,reduced:true,tol:1e-9},a:fr(11,24)},
+     {q:`Berechne: ${fr(3,4)} : ${fr(9,16)}`,f:{ans:4/3,reduced:true,tol:1e-9},a:fr(4,3)},
+     {q:`Berechne: ${fr(1,3)} + ${fr(1,2)} · ${fr(4,9)}`,f:{ans:5/9,reduced:true,tol:1e-9},a:fr(5,9)},
+     {q:`Fasse zu einem Bruch zusammen: ${fr('x',6)} + ${fr('x',4)}`,f:{type:'expr',ans:'5x/12',chk:s=>(s.match(/x/g)||[]).length===1},a:fr('5x',12)},
+     {q:`Wie viel Euro sind ${fr(2,5)} von 45 €?`,f:{ans:18,tol:1e-9},a:'18 €'}]},
+ {id:'pr',name:'Prozentrechnung',repo:'Prozentrechnung',st:['Grundbegriffe und Umwandeln','Prozentwert berechnen','Grundwert und Prozentsatz','Prozentuale Veränderungen','Rückrechnen und mehrere Schritte','MwSt, Skonto und Zinsen'],
+  q:[{q:`Schreibe ${fr(7,25)} in Prozent.`,f:{ans:28,pct:true,tol:0.01},a:'28 %'},
+     {q:'Berechne 15 % von 260 €.',f:{ans:39,tol:0.006},a:'39 €'},
+     {q:'Wie viel Prozent sind 18 von 72?',f:{ans:25,pct:true,tol:0.01},a:'25 %'},
+     {q:'Ein Preis von 60 € wird um 15 % erhöht. Wie hoch ist der neue Preis in €?',f:{ans:69,tol:0.006},a:'69 €'},
+     {q:'Nach einem Rabatt von 20 % kostet eine Hose 36 €. Wie viel kostete sie vorher in €?',f:{ans:45,tol:0.006},a:'45 € (36 € : 0,8)'},
+     {q:'Ein Gerät kostet netto 300 €. Wie hoch ist der Preis mit 19 % Mehrwertsteuer in €?',f:{ans:357,tol:0.006},a:'357 €'}]},
+ {id:'kl',name:'Klammern und Ausklammern',repo:'Klammern_Ausklammern',st:['Terme zusammenfassen','Klammern auflösen','Ausmultiplizieren','Klammer mal Klammer','Binomische Formeln','Ausklammern'],
+  q:[{q:'Fasse zusammen: 5x + 3 − 2x + 4',f:{type:'expr',ans:'3x+7',form:'expanded',maxTerms:2},a:'3x + 7'},
+     {q:'Löse die Klammer auf und fasse zusammen: 6a − (2a − 5)',f:{type:'expr',ans:'4a+5',form:'expanded',maxTerms:2},a:'4a + 5'},
+     {q:'Multipliziere aus: −3x(x − 4)',f:{type:'expr',ans:'-3x^2+12x',form:'expanded',maxTerms:2},a:'−3x² + 12x'},
+     {q:'Multipliziere aus und fasse zusammen: (x + 5)(x − 2)',f:{type:'expr',ans:'x^2+3x-10',form:'expanded',maxTerms:3},a:'x² + 3x − 10'},
+     {q:'Multipliziere mit einer binomischen Formel aus: (x − 3)²',f:{type:'expr',ans:'x^2-6x+9',form:'expanded',maxTerms:3},a:'x² − 6x + 9'},
+     {q:'Klammere so viel wie möglich aus: 6x² + 9x',f:{type:'expr',ans:'3x(2x+3)',form:'factored',chk:s=>/^3x\(/.test(String(s).replace(/\s|·|\*/g,''))},a:'3x(2x + 3)'}]},
+ {id:'gl',name:'Gleichungen und Variablen',repo:'Gleichungen_Variablen',st:['Variablen und Terme','Einfache Gleichungen lösen','x auf beiden Seiten und Klammern','Gleichungen mit Brüchen','Formeln umstellen','Textaufgaben'],
+  q:[{q:'Berechne den Wert von x² − 2x für x = −3.',f:{ans:15,tol:1e-9},a:'15'},
+     {q:'Löse: 4x − 7 = 21. &nbsp; x =',f:{ans:7,tol:1e-9},a:'x = 7'},
+     {q:'Löse: 3(x − 1) = x + 9. &nbsp; x =',f:{ans:6,tol:1e-9},a:'x = 6'},
+     {q:`Löse: ${fr('x',2)} + ${fr('x',6)} = 8. &nbsp; x =`,f:{ans:12,tol:1e-9},a:'x = 12'},
+     {q:'Stelle die Formel A = a · b nach b um. &nbsp; b =',f:{type:'expr',ans:'A/a'},a:'b = A : a'},
+     {q:'Das Dreifache einer Zahl, vermehrt um 4, ergibt 25. Wie heißt die Zahl?',f:{ans:7,tol:1e-9},a:'7 (3x + 4 = 25)'}]}];
+const DESC={br:'Kürzen, Rechnen mit Brüchen, Brüche mit Variablen, Anteile',pr:'Prozentwert, Grundwert, Veränderungen, MwSt, Skonto, Zinsen (mit Taschenrechner)',kl:'Terme, Klammern auflösen, ausmultiplizieren, binomische Formeln, ausklammern',gl:'Terme mit Variablen, Gleichungen lösen, Formeln umstellen, Textaufgaben'};
+const KEY='gc-v2';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+S.a=S.a||{};S.sel=S.sel||TOPICS.map(T=>T.id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const $=s=>document.querySelector(s);
+const need=w=>Math.round(w/6*10);
+const needTxt=v=>v===0?'Kein Übungsbedarf':v<=3?'Wenig Übungsbedarf':v<=6?'Mittlerer Übungsbedarf':'Großer Übungsbedarf';
+const needCls=v=>v<=3?'lo':v<=6?'mid':'hi';
+function show(v){document.body.dataset.view=v;window.scrollTo(0,0);}
+/* ---- Startseite: Themenkarten ---- */
+function renderHome(){let h='';TOPICS.forEach(T=>{const r=S.res&&S.res[T.id];
+  h+=`<div class="tcard"><h3><a href="${BASE}${T.repo}/">${T.name}</a></h3><p class="small">${DESC[T.id]}</p>`+
+   (r?`<div class="need ${needCls(r.v)}"><span class="nv">${r.v}/10</span><span>${needTxt(r.v)}${r.bad.length?' – Stationen '+r.bad.map(i=>i+1).join(', '):''}</span></div>`:'')+
+   `<a class="go" href="${BASE}${T.repo}/">Zur Lernseite →</a></div>`;});
+  $('#cards').innerHTML=h;$('#lastRes').style.display=S.res?'':'none';
+  $('#sel').innerHTML=TOPICS.map(T=>`<label class="chk"><input type="checkbox" value="${T.id}" ${S.sel.includes(T.id)?'checked':''}> ${T.name}</label>`).join('');}
+/* ---- Test ---- */
+function buildTest(){let n=0,h='';TOPICS.filter(T=>S.sel.includes(T.id)).forEach(T=>{h+=`<h2 class="topicHead">${T.name}${T.id==='pr'?' <span class="small">(Taschenrechner erlaubt)</span>':''}</h2>`;T.q.forEach((q,i)=>{n++;const id=`${T.id}${i}`;
+  h+=`<div class="cq" id="q-${id}"><div class="qh"><span class="qn">${n}.</span><div><div class="q">${q.q}</div><label class="fields"><input type="text" id="in-${id}" class="${q.f.type==='expr'?'wide':''}" autocomplete="off" spellcheck="false" value="${(S.a[id]||'').replace(/"/g,'&quot;')}"></label><div class="res"></div></div></div></div>`;});});
+  $('#quizHome').appendChild($('#quiz'));$('#quiz').innerHTML=h;$('#nQ').textContent=n;$('#evalMsg').innerHTML='';delete $('#evalBtn').dataset.c;}
+$('#startBtn').onclick=()=>{S.sel=[...document.querySelectorAll('#sel input:checked')].map(x=>x.value);
+  if(!S.sel.length){$('#selMsg').textContent='Wähle mindestens ein Thema aus.';return;}$('#selMsg').textContent='';save();buildTest();show('test');};
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('in-')){S.a[e.target.id.slice(3)]=e.target.value;save();}});
+function evaluate(){const Ts=TOPICS.filter(T=>S.sel.includes(T.id));let empty=0;Ts.forEach(T=>T.q.forEach((q,i)=>{if(!String($('#in-'+T.id+i).value).trim())empty++;}));
+  if(empty&&!$('#evalBtn').dataset.c){$('#evalBtn').dataset.c='1';$('#evalMsg').innerHTML=`<b>${empty} Aufgabe${empty>1?'n sind':' ist'} noch leer.</b> Leere Aufgaben zählen als falsch. Klicke noch einmal auf „Auswerten“, wenn du trotzdem fertig bist.`;return;}
+  let out='',all=[];S.res=S.res||{};
+  Ts.forEach(T=>{let ok=0;const bad=[];
+    T.q.forEach((q,i)=>{const id=T.id+i,el=$('#q-'+id),c=fieldCheck(q.f,$('#in-'+id).value);el.classList.remove('right','wrong');
+      if(c.ok){ok++;el.classList.add('right');el.querySelector('.res').innerHTML='✓ richtig';}
+      else{el.classList.add('wrong');bad.push(i);el.querySelector('.res').innerHTML=`✗ ${c.filled&&c.why?c.why+' ':''}Richtig ist: <b>${q.a}</b> → Station ${i+1}: ${T.st[i]}`;}});
+    const v=need(6-ok);S.res[T.id]={v,bad};
+    all.push(`${T.name} ${v}/10${bad.length?' (Station'+(bad.length>1?'en ':' ')+bad.map(i=>i+1).join(', ')+')':''}`);
+    out+=`<div class="recBox"><h3>${T.name}</h3><div class="need ${needCls(v)}"><span class="nv">${v}/10</span><span><b>${needTxt(v)}</b> · ${ok} von 6 Aufgaben richtig</span></div><div class="bar"><span class="${needCls(v)}" style="width:${v*10}%"></span></div>`+
+      (v===0?`<p class="good">Prima – hier sitzt alles. Wenn du willst, probiere direkt die Übungsklausuren: <a href="${BASE}${T.repo}/#m7" target="_blank" rel="noopener">${T.name} · Übungsklausuren →</a></p>`:
+       (v>=7?`<p>Am besten arbeitest du die Lernseite <b>${T.name}</b> von Anfang an durch: <a class="st" href="${BASE}${T.repo}/" target="_blank" rel="noopener">${T.name} · Lernseite öffnen →</a></p><p>Besonders wichtig sind diese Stationen:</p>`:`<p>Sieh dir diese Station${bad.length>1?'en':''} noch einmal an:</p>`)+
+       bad.map(i=>`<a class="st" href="${BASE}${T.repo}/#m${i+1}" target="_blank" rel="noopener">Station ${i+1}: ${T.st[i]} →</a>`).join(''))+`</div>`;});
+  const name=$('#nm').value.trim();$('#recs').innerHTML=out;
+  $('#sumTxt').value=`Grundlagen-Check${name?' – '+name:''} (${new Date().toLocaleDateString('de-DE')}), Übungsbedarf 0–10: `+all.join(' · ');
+  save();renderHome();$('#quizRes').appendChild($('#quiz'));show('res');}
+$('#evalBtn').onclick=evaluate;
+$('#nm').value=S.name||'';$('#nm').addEventListener('input',e=>{S.name=e.target.value;save();});
+$('#copySum').onclick=()=>{const t=$('#sumTxt');t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}$('#copyMsg').textContent='Kopiert ✓';};
+document.querySelectorAll('.toHome').forEach(b=>b.onclick=()=>{renderHome();show('home');});
+$('#toTest').onclick=()=>{show('check');};
+/* ================= x und y fett, Arbeitsanweisungen hervorheben ================= */
+const XY=/(^|[^A-Za-zÄÖÜäöüß])([xyz])(?![A-Za-zÄÖÜäöüß])/g;
+const OPS=/(^|[^A-Za-zÄÖÜäöüß])(Berechne|Bestimme|Bilde|Löse|Gib|Entscheide|Rechne|Schreibe|Tippe|Trage|Klicke|Zeichne|Skizziere|Beantworte|Setze|Lies|Deute|Beschreibe|Begründe|Untersuche|Vergleiche|Lege|Erstelle|Prüfe|Überprüfe|Erläutere|Bewerte|Vervollständige|Stelle|Ermittle|Multipliziere|Erkläre|Wähle|Benenne|Formuliere|Veranschauliche|Zeige|Notiere|Übersetze|Ordne)(?![A-Za-zÄÖÜäöüß])/g;
+function wrapRe(root,RE,cls,scope){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,textarea,title,b.xy,b.op,.nob,#v-lehrkraft,input,button'))return NodeFilter.FILTER_REJECT;if(scope&&!p.closest(scope))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{const f=document.createDocumentFragment();let last=0,t=n.nodeValue;RE.lastIndex=0;let mm;
+    while((mm=RE.exec(t))){const k=mm.index+mm[1].length;f.append(t.slice(last,k));const b=document.createElement('b');b.className=cls;b.textContent=mm[2];f.append(b);last=k+mm[2].length;}
+    f.append(t.slice(last));n.replaceWith(f);});
+}
+function boldXY(root){wrapRe(root,OPS,'op','.q,.instr,.exq');wrapRe(root,XY,'xy');}
+boldXY(document.body);
+const xyObs=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)boldXY(n);else if(n.nodeType===3&&n.parentElement)boldXY(n.parentElement);});});
+xyObs.observe(document.body,{childList:true,subtree:true});
+
+
+$('#again').onclick=()=>{if(!$('#again').dataset.c){$('#again').dataset.c='1';$('#again').textContent='Wirklich alle Antworten löschen? Nochmal klicken';return;}S={a:{},sel:TOPICS.map(T=>T.id)};save();location.reload();};
+renderHome();show(location.hash==='#check'?'check':'home');
+
+}
+</script>
+</body>
+</html>
